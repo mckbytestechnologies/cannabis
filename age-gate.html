@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<title>General Admission – Age Verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<style>
+/*
+  IMAGES YOU CAN ADD (all optional, the page works without them). Put them in the assest/ folder:
+    age-bg.jpg       full-page background (blurred leaves, ice, yellow glow)
+    age-overlay.png  transparent PNG layer above the background, below the ticket
+    splash.png       water splash behind the can (transparent PNG)
+    ice-1.png ice-2.png ice-3.png   ice cubes around the can (transparent PNGs)
+*/
+:root{--dark:#0e1016;--ink:#171b26;--mint:#c6f2a8;--yellow:#f6e63a;--soft:#aab0bd;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{font-family:Inter,system-ui,sans-serif;background:#f4f0e6;color:#fff;min-height:100dvh;display:grid;place-items:center;padding:clamp(70px,10vw,120px) clamp(14px,4vw,40px) clamp(50px,7vw,90px);overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* ---------- background layers ---------- */
+.bg,.ov{position:fixed;inset:0;pointer-events:none}
+.bg{z-index:0;background:
+  url("assest/age-bg.jpg") center/cover no-repeat,
+  radial-gradient(55% 50% at 0% 100%,rgba(246,230,58,.8),transparent 70%),
+  radial-gradient(35% 35% at 12% 28%,rgba(198,242,168,.55),transparent 70%),
+  radial-gradient(30% 30% at 92% 22%,rgba(198,242,168,.4),transparent 70%),
+  #f4f0e6}
+.ov{z-index:2;background:url("assest/age-overlay.png") center/cover no-repeat}
+
+/* caution tape */
+.tp{position:fixed;z-index:1;width:140vw;height:clamp(52px,6.6vw,92px);display:flex;align-items:center;overflow:hidden;background:var(--yellow);color:#14161d;font-weight:800;font-size:clamp(1.4rem,3.3vw,3.1rem);text-transform:uppercase;box-shadow:0 12px 26px -8px rgba(0,0,0,.28);translate:-50% -50%;rotate:-14deg;pointer-events:none;animation:tapeIn .9s cubic-bezier(.7,0,.2,1) backwards}
+.tp.a{left:14%;top:15%}
+.tp.b{left:93%;top:85%;animation-delay:.15s}
+.trk{display:flex;width:max-content;white-space:nowrap;animation:mq 40s linear infinite}
+.tp.b .trk{animation-direction:reverse}
+.trk span{padding-right:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes tapeIn{from{clip-path:inset(0 100% 0 0)}}
+
+/* ---------- scene + ticket ---------- */
+.scene{position:relative;z-index:3;width:min(1080px,100%);perspective:1500px}
+.scene.shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97)}
+.scene.slam{animation:slam .35s linear}
+.scene.thud{animation:thud .38s ease-out}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+@keyframes slam{20%{transform:translate(-7px,5px)}40%{transform:translate(6px,-6px)}60%{transform:translate(-4px,3px)}80%{transform:translate(2px,-2px)}}
+@keyframes thud{30%{transform:translateY(6px)}60%{transform:translateY(-2px)}}
+.tilt{will-change:transform}
+.ticket{--land:1.5s;position:relative;min-height:470px;display:grid;grid-template-columns:minmax(0,1fr) 300px;filter:drop-shadow(0 26px 40px rgba(246,230,58,.38)) drop-shadow(0 18px 24px rgba(23,27,38,.3));transform-origin:50% 100%;animation:drop 1s cubic-bezier(.2,.9,.3,1.05) .45s backwards}
+.ticket.again{--land:.7s}
+@keyframes drop{from{opacity:0;transform:translateY(70px) rotateX(-16deg) scale(.96)}}
+
+.main{position:relative;z-index:2;background:var(--dark);border-radius:40px 34px 120px 40px;overflow:hidden;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.main:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.08) 50%,transparent 62%);transform:translateX(-120%);animation:sheen 9s 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{transform:translateX(-120%)}16%,100%{transform:translateX(120%)}}
+.band{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(18px,3vw,40px);padding:34px clamp(24px,4vw,52px) 0}
+.band img{height:clamp(64px,8vw,96px);width:auto;display:block}
+.gates{padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14);font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b7bcc8;text-align:center;align-self:end;margin-bottom:14px}
+.body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,40px);padding:clamp(14px,2.4vw,28px) clamp(24px,4vw,52px) clamp(34px,4.4vw,52px)}
+
+/* odometer 21+ */
+.big{display:flex;align-items:flex-start;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(8rem,17vw,13rem);line-height:.8em;letter-spacing:-.03em;color:var(--mint)}
+.dg{display:inline-block;height:.8em;overflow:hidden}
+.strip{display:flex;flex-direction:column;transform:translateY(calc(var(--to)*-.8em));animation:roll var(--d) cubic-bezier(.16,.8,.2,1) var(--dl) backwards}
+.strip i{display:block;height:.8em;line-height:.8em;font-style:normal}
+@keyframes roll{from{transform:none}}
+.plus{display:block;height:.8em;line-height:.8em;color:var(--yellow);animation:pop .55s cubic-bezier(.2,1.6,.4,1) 2.1s backwards}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+
+/* headline + copy */
+.rv{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.rv>i{display:inline-block;font-style:normal;animation:rise .85s var(--ease) backwards;animation-delay:calc(var(--d,0ms) + var(--i)*70ms)}
+.rv>i.hl{color:var(--yellow)}
+@keyframes rise{from{transform:translateY(110%)}}
+.fu{animation:fu .75s var(--ease) var(--dl,0s) backwards}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}}
+h1{font-size:clamp(1.8rem,3.4vw,2.9rem);font-weight:800;line-height:1.04;letter-spacing:-.03em}
+.sub{color:#c9cdd6;font-size:.98rem;margin-top:14px;max-width:44ch}
+.choices{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:0 24px;border-radius:99px;font-size:.88rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn[disabled]{pointer-events:none}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.yes{background:var(--yellow);color:#14161d;box-shadow:0 10px 28px -10px rgba(246,230,58,.7)}
+.yes:hover{background:#fff35a}
+.yes:hover svg{transform:translateX(4px)}
+.no{background:#06070a;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.no:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.back{margin-top:26px;background:var(--yellow);color:#14161d}
+.legal{display:flex;gap:12px;align-items:center;margin-top:22px;font-size:.78rem;line-height:1.55;color:#c9cdd6}
+.legal svg{width:32px;height:32px;flex:none;fill:none;stroke:var(--yellow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.legal a{color:#fff;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+
+/* stamps */
+.stamp{position:absolute;right:6%;top:50%;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(2.6rem,6vw,4.6rem);letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:.06em .28em;border:.08em solid currentColor;border-radius:.16em;opacity:0;transform:rotate(-8deg) scale(2.6);pointer-events:none;z-index:4;transition:opacity .1s,transform .24s cubic-bezier(.6,0,.9,.5)}
+.stamp.ok{color:var(--mint)}
+.stamp.no{color:#ff7a66}
+.ticket.torn .stamp.ok,.ticket.denied .stamp.no{opacity:.95;transform:rotate(-8deg) scale(1);transition-delay:.35s}
+
+/* stub */
+.stub{position:relative;z-index:1;margin-left:-120px;padding:30px 30px 30px 150px;background:var(--yellow);color:#14161d;border-radius:0 40px 40px 0;display:flex;flex-direction:column;justify-content:flex-end;transform-origin:0 0;transition:filter .4s}
+
+.admit{font-weight:800;font-size:1.9rem;line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.barcode{height:50px;margin-top:10px;background:repeating-linear-gradient(90deg,#0e1016 0 2px,transparent 2px 4px,#0e1016 4px 5px,transparent 5px 8px,#0e1016 8px 11px,transparent 11px 13px,#0e1016 13px 14px,transparent 14px 17px);animation:scan 1s 1.7s var(--ease) backwards}
+@keyframes scan{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.serial{margin-top:6px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+
+/* can + water splash + ice */
+.canpos {
+    --ch: 340px;
+    position: absolute;
+    left: 270px;
+    top: 60px;
+    width: 0;
+    height: var(--ch);
+    z-index: 3;
+    transform: translate(var(--mx, 0px), var(--my, 0px));
+}
+.splash,.ice,.can{position:absolute}
+.splash{z-index:0;left:0;top:56%;width:calc(var(--ch)*1.3);max-width:none;transform:translate(-50%,-50%);animation:splashIn .9s cubic-bezier(.15,1.15,.3,1) var(--land) backwards;pointer-events:none}
+@keyframes splashIn{from{opacity:0;transform:translate(-50%,-42%) scale(.2)}}
+.can{--base:translateX(-50%);z-index:1;left:0;top:0;height:100%;width:auto;transform:var(--base) rotate(9deg);filter:drop-shadow(0 22px 18px rgba(23,27,38,.4));animation:canFall 1.1s calc(var(--land) - .64s) backwards,canBob 5s calc(var(--land) + 1s) ease-in-out infinite}
+@keyframes canFall{
+  0%{transform:var(--base) translateY(-115vh) rotate(-55deg);opacity:0;animation-timing-function:cubic-bezier(.55,0,.9,.55)}
+  8%{opacity:1}
+  58%{transform:var(--base) translateY(0) rotate(16deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+  78%{transform:var(--base) translateY(-22px) rotate(4deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}
+  100%{transform:var(--base) translateY(0) rotate(9deg)}
+}
+@keyframes canBob{0%,100%{transform:var(--base) translateY(0) rotate(9deg)}50%{transform:var(--base) translateY(-12px) rotate(5deg)}}
+@keyframes canDroop{to{transform:var(--base) translateY(26px) rotate(62deg)}}
+.ice{z-index:2;left:calc(var(--ch)*var(--dx));top:calc(var(--ch)*var(--dy));width:calc(var(--ch)*var(--w));max-width:none;transform:rotate(var(--r));pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25));animation:icePop .8s cubic-bezier(.2,1.5,.4,1) calc(var(--land) + var(--id)) backwards,iceFloat 6s ease-in-out calc(var(--land) + 1.4s) infinite}
+@keyframes icePop{from{opacity:0;transform:translate(calc(var(--ch)*var(--dx)*-1),calc(var(--ch)*(.95 - var(--dy)))) scale(.2) rotate(-60deg)}}
+@keyframes iceFloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(calc(var(--r) + 5deg))}}
+.i1{--dx:-.3;--dy:.82;--w:.25;--r:-12deg;--id:.05s}
+.i2{--dx:.2;--dy:.7;--w:.2;--r:16deg;--id:.12s}
+.i3{--dx:.34;--dy:.38;--w:.21;--r:8deg;--id:.18s}
+.ticket.denied .can{animation:canDroop .7s cubic-bezier(.4,0,.6,1) forwards}
+.ticket.denied .splash,.ticket.denied .ice{opacity:0;animation:none}
+
+/* water droplets + ripple (JS) */
+.fx{position:absolute;left:0;top:calc(var(--ch)*.95);width:0;height:0;z-index:4;pointer-events:none}
+.drop{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 18%,rgba(214,242,255,.92) 42%,rgba(112,196,238,.62) 100%);box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.ring{position:absolute;left:0;top:0;width:150px;height:40px;margin:-20px 0 0 -75px;border-radius:50%;border:2px solid rgba(255,255,255,.95);animation:ring .85s ease-out forwards}
+@keyframes ring{from{transform:scale(.2);opacity:.95}to{transform:scale(2.2);opacity:0}}
+
+/* states */
+.ticket.torn .stub{animation:tear .95s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes tear{
+  0%{transform:none}
+  16%{transform:translate(5px,-3px) rotate(-3deg);animation-timing-function:cubic-bezier(.5,0,.9,.4)}
+  100%{transform:translate(190px,-140px) rotate(30deg);opacity:0}
+}
+.ticket.torn .main{transform:translateX(-14px)}
+.ticket.denied .stub{filter:grayscale(1) opacity(.55)}
+
+/* exit wipe */
+.wipe{position:fixed;inset:0;z-index:50;background:var(--yellow);color:#14161d;display:grid;place-items:center;clip-path:circle(0 at 50% 50%);pointer-events:none}
+.wipe b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(3.4rem,11vw,8rem);line-height:.9;text-transform:uppercase;opacity:0}
+.wipe.on b{animation:fadeIn .6s .55s var(--ease) forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- mobile ---------- */
+@media(max-width:820px){
+  body{padding-top:90px}
+  .tp{height:54px;font-size:1.4rem}
+  .tp.a{left:20%;top:6%}.tp.b{left:86%;top:97%}
+  .ticket{grid-template-columns:1fr;min-height:0}
+  .main{border-radius:30px 30px 30px 30px}
+  .band{padding:22px 20px 0;gap:16px}
+  .band img{height:56px}
+  .gates{font-size:.62rem;letter-spacing:.08em;padding-bottom:12px}
+  .body{grid-template-columns:1fr;gap:10px;padding:14px 20px 28px}
+  .big{font-size:5.6rem}
+  .stamp{right:5%;top:auto;bottom:30%}
+  .stub{margin:-34px 0 0;padding:52px 20px 20px 130px;min-height:130px;border-radius:0 0 30px 30px}
+  .knob{left:50%;top:14px;width:34px;height:34px;margin-left:-17px}
+  .canpos{--ch:112px;left:66px;top:50%}
+  .can{--base:translate(-50%,-50%)}
+  .splash{top:50%}
+  .admit{font-size:1.5rem}
+  .barcode{height:34px}
+  .legal{font-size:.72rem}
+  @keyframes tear{
+    0%{transform:none}
+    16%{transform:translate(0,4px) rotate(2deg)}
+    100%{transform:translate(-40px,130px) rotate(-12deg);opacity:0}
+  }
+  .ticket.torn .main{transform:translateY(-10px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="tp a" aria-hidden="true"><div class="trk"></div></div>
+<div class="tp b" aria-hidden="true"><div class="trk"></div></div>
+<div class="ov" aria-hidden="true"></div>
+
+<div class="scene" id="scene">
+  <div class="tilt" id="tilt">
+    <main class="ticket" id="ticket">
+
+      <section class="main">
+        <header class="band">
+          <img src="assest/logo.avif" alt="General Admission">
+          <span class="gates">Rockland · White Plains · Queens</span>
+        </header>
+
+        <div class="body">
+          <div class="big" aria-hidden="true">
+            <span class="dg" style="--to:2;--d:1s;--dl:.95s"><span class="strip"><i>0</i><i>1</i><i>2</i></span></span>
+            <span class="dg" style="--to:11;--d:1.5s;--dl:.95s"><span class="strip"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i></span></span>
+            <span class="plus">+</span>
+          </div>
+
+          <div>
+            <div id="ask">
+              <h1 id="askTitle" data-hl="21">Are you 21 or older?</h1>
+              <p class="sub fu" style="--dl:1.7s">This site is for adults only. You must be of legal age in your jurisdiction to enter.</p>
+              <div class="choices">
+                <button type="button" class="btn yes fu" id="yes" style="--dl:1.85s">Yes, I’m 21 or older <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button type="button" class="btn no fu" id="no" style="--dl:1.95s">No, I’m under 21</button>
+              </div>
+              <p class="legal fu" style="--dl:2.1s">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
+                <span>Valid ID is checked at the door. By entering you agree to our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-of-service.html">Terms</a>.</span>
+              </p>
+            </div>
+
+            <div id="denied" role="alert" hidden>
+              <h1 id="deniedTitle">Sorry, you can’t come in.</h1>
+              <p class="sub fu" style="--dl:.45s">You must be 21 or older to view this site. Please come back when you meet the age requirement.</p>
+              <button type="button" class="btn back fu" id="back" style="--dl:.6s">Go back</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stamp ok" aria-hidden="true">Admitted</div>
+        <div class="stamp no" aria-hidden="true">Not valid</div>
+      </section>
+
+      <aside class="stub" aria-hidden="true">
+        <i class="knob"></i>
+        <div class="canpos" id="canpos">
+          <img class="splash" src="assest/splash.png" alt="" onerror="this.remove()">
+          <img class="can" src="assest/can.png" alt="">
+          <img class="ice i1" src="assest/ice-1.png" alt="" onerror="this.remove()">
+          <img class="ice i2" src="assest/ice-2.png" alt="" onerror="this.remove()">
+          <img class="ice i3" src="assest/ice-3.png" alt="" onerror="this.remove()">
+          <div class="fx" id="fx"></div>
+        </div>
+        <div class="admit">Admit one</div>
+        <div class="barcode"></div>
+        <div class="serial">No. 000021</div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"><b>You’re in.</b></div>
+
+<script>
+(function () {
+  var HOME = "index.html";
+  try { if (sessionStorage.getItem("ageVerified") === "true") { location.replace(HOME); return; } } catch (e) {}
+
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scene = $("scene"), tilt = $("tilt"), ticket = $("ticket"), canpos = $("canpos"), fx = $("fx"), wipe = $("wipe");
+  var yes = $("yes"), no = $("no"), back = $("back"), busy = false;
+
+  // caution-tape text
+  var phrase = "Adults only ★ 21+ ★ Adults only ★ 21+ ★ ";
+  document.querySelectorAll(".trk").forEach(function (t) {
+    var s = "<span>" + phrase + "</span>"; t.innerHTML = s + s + s + s;
+  });
+
+  // headline: words rise out of a mask (data-hl word is highlighted)
+  function split(el, delay) {
+    var t = el.textContent.trim(), hl = el.getAttribute("data-hl");
+    el.setAttribute("aria-label", t);
+    el.style.setProperty("--d", delay + "ms");
+    el.innerHTML = t.split(/\s+/).map(function (w, i) {
+      return '<span class="rv" aria-hidden="true"><i class="' + (w === hl ? "hl" : "") + '" style="--i:' + i + '">' + w + "</i></span>";
+    }).join(" ");
+  }
+  split($("askTitle"), 1150);
+  split($("deniedTitle"), 80);
+
+  // water impact: ripple + droplets fly out when the can lands
+  function burst() {
+    if (reduce) return;
+    scene.classList.remove("thud"); void scene.offsetWidth; scene.classList.add("thud");
+    setTimeout(function () { scene.classList.remove("thud"); }, 420);
+    var k = canpos.offsetHeight / 340;
+    var ring = document.createElement("i"); ring.className = "ring"; ring.style.transform = "scale(" + k + ")";
+    fx.appendChild(ring); setTimeout(function () { ring.remove(); }, 900);
+    for (var i = 0; i < 28; i++) {
+      var d = document.createElement("i"); d.className = "drop";
+      d.style.setProperty("--s", ((4 + Math.random() * 9) * Math.max(.6, k)).toFixed(1) + "px");
+      var ang = -Math.PI * (.1 + Math.random() * .8), dist = (60 + Math.random() * 150) * k;
+      var dx = Math.cos(ang) * dist, peak = -(50 + Math.random() * 130) * k, fall = (30 + Math.random() * 70) * k;
+      fx.appendChild(d);
+      (function (el, dx, peak, fall) {
+        el.animate([
+          { transform: "translate(0,0) scale(.3)", opacity: 1 },
+          { transform: "translate(" + dx * .55 + "px," + peak + "px) scale(1)", opacity: 1, offset: .45 },
+          { transform: "translate(" + dx + "px," + fall + "px) scale(.6)", opacity: 0 }
+        ], { duration: 650 + Math.random() * 500, delay: Math.random() * 80, easing: "cubic-bezier(.3,.6,.5,1)", fill: "both" }).onfinish = function () { el.remove(); };
+      })(d, dx, peak, fall);
+    }
+  }
+  setTimeout(burst, 1500);
+
+  // pointer parallax: ticket tilts, can drifts
+  if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    addEventListener("pointermove", function (e) { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+    (function loop() {
+      cx += (tx - cx) * .07; cy += (ty - cy) * .07;
+      tilt.style.transform = "rotateX(" + (-cy * 6).toFixed(2) + "deg) rotateY(" + (cx * 8).toFixed(2) + "deg)";
+      canpos.style.setProperty("--mx", (cx * -26).toFixed(1) + "px");
+      canpos.style.setProperty("--my", (cy * -18).toFixed(1) + "px");
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // YES: stub tears off, stamp slams, circular wipe, then the shop
+  yes.addEventListener("click", function () {
+    if (busy) return; busy = true;
+    try { sessionStorage.setItem("ageVerified", "true"); } catch (e) {}
+    yes.disabled = no.disabled = true;
+    ticket.classList.add("torn");
+    var r = yes.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    setTimeout(function () { scene.classList.add("slam"); }, reduce ? 0 : 620);
+    setTimeout(function () {
+      wipe.classList.add("on");
+      if (wipe.animate && !reduce) {
+        wipe.animate([
+          { clipPath: "circle(0px at " + x + "px " + y + "px)" },
+          { clipPath: "circle(150vmax at " + x + "px " + y + "px)" }
+        ], { duration: 900, easing: "cubic-bezier(.7,0,.2,1)", fill: "forwards" });
+      } else { wipe.style.clipPath = "none"; }
+    }, reduce ? 300 : 1150);
+    setTimeout(function () { location.href = HOME; }, reduce ? 900 : 2500);
+  });
+
+  // NO: ticket shakes, can droops, "not valid" stamp
+  no.addEventListener("click", function () {
+    if (busy) return;
+    scene.classList.add("shake");
+    setTimeout(function () {
+      scene.classList.remove("shake");
+      ticket.classList.remove("again");
+      ticket.classList.add("denied");
+      $("ask").hidden = true; $("denied").hidden = false;
+      back.focus();
+    }, reduce ? 0 : 420);
+  });
+
+  // GO BACK: the can drops in again and splashes again
+  function reset() {
+    ticket.classList.remove("denied");
+    ticket.classList.add("again");
+    $("denied").hidden = true; $("ask").hidden = false;
+    yes.focus();
+    setTimeout(burst, 700);
+  }
+  back.addEventListener("click", reset);
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && ticket.classList.contains("denied")) reset(); });
+})();
+</script>
+<script src="aiq-api.js"></script>
+<script src="aiq-site.js"></script>
+</body>
+</html>

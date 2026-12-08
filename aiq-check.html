@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIQ connection check</title>
+<style>
+:root{--dark:#171b26;--mint:#c6f2a8;--yellow:#f6e63a;--line:#d8d4c8;--ok:#2d6a3e;--bad:#c0392b;--warn:#a86b00}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:#eeece6;color:var(--dark);margin:0;padding:24px;line-height:1.5}
+.card{max-width:900px;margin:0 auto;background:#fff;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 50px -30px rgba(23,27,38,.4)}
+h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.02em}.sub{color:#5d6370;margin:0 0 20px;font-size:.9rem}
+.where{background:var(--dark);color:var(--mint);border-radius:14px;padding:12px 16px;font-size:.82rem;word-break:break-all;margin-bottom:18px}
+button.run{background:var(--yellow);border:0;border-radius:99px;padding:14px 28px;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+button.run:disabled{opacity:.6;cursor:progress}
+.t{width:100%;border-collapse:collapse;margin-top:20px;font-size:.88rem}
+.t td,.t th{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.t th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#5d6370}
+.b{display:inline-block;border-radius:99px;padding:3px 12px;font-weight:800;font-size:.72rem;white-space:nowrap}
+.pass{background:#e4f7d4;color:var(--ok)}.fail{background:#fbe3df;color:var(--bad)}.warn{background:#fff3cd;color:var(--warn)}.wait{background:#eee;color:#666}
+details{margin-top:6px}summary{cursor:pointer;font-size:.76rem;color:#5d6370}pre{background:#f6f5f1;border-radius:10px;padding:10px;font-size:.74rem;overflow:auto;max-height:200px;white-space:pre-wrap;word-break:break-word}
+.sum{margin-top:18px;padding:14px 16px;border-radius:14px;font-weight:600;display:none}
+</style></head><body>
+<div class="card">
+  <h1>AIQ connection check</h1>
+  <p class="sub">Runs each call through your /aiq proxy and tells you whether AIQ's backend answered.</p>
+  <div class="where" id="where"></div>
+  <button class="run" id="run" type="button">Run checks</button>
+  <div class="sum" id="sum" role="status"></div>
+  <table class="t"><thead><tr><th>Check</th><th>Result</th><th>What it means</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<script src="aiq-api.js"></script>
+<script>
+(function(){
+  var BASE=(window.AIQ_CONFIG&&window.AIQ_CONFIG.base)||'/aiq';
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  $('where').textContent='Page: '+location.origin+location.pathname+'   ·   Calls: '+location.origin+BASE+'/…  →  your server adds the key  →  api.dispenseapp.com/2023-03/…'+(location.protocol==='file:'?'   ·   ⚠ opened as a file: the /aiq proxy does not exist here':'');
+  var rows=[];
+  function row(name){var r={name:name,tr:document.createElement('tr')};r.tr.innerHTML='<td><b>'+esc(name)+'</b></td><td><span class="b wait">…</span></td><td></td>';$('rows').appendChild(r.tr);rows.push(r);return r}
+  function set(r,kind,label,text,raw){var td=r.tr.children;td[1].innerHTML='<span class="b '+kind+'">'+label+'</span>';td[2].innerHTML=text+(raw?'<details><summary>Raw response</summary><pre>'+esc(typeof raw==='string'?raw:JSON.stringify(raw,null,2).slice(0,1800))+'</pre></details>':'');r.kind=kind}
+  // raw call that never throws: returns {status, ms, json, text, netErr}
+  function call(method,path,query,body){
+    var t0=performance.now(),url=BASE+path+(query?'?'+query:'');
+    return fetch(url,{method:method,headers:Object.assign({Accept:'application/json'},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})
+      .then(function(r){return r.text().then(function(t){var j;try{j=JSON.parse(t)}catch(e){}return{status:r.status,ms:Math.round(performance.now()-t0),json:j,text:t}})})
+      .catch(function(e){return{netErr:e.message,ms:Math.round(performance.now()-t0)}});
+  }
+  function arr(d){if(Array.isArray(d))return d;return d&&Array.isArray(d.data)?d.data:[]}
+  var NOT_AIQ='Your own server answered, not AIQ. Start it with  node aiq-proxy.js  and open http://localhost:8787/… (not the file, not another static host).';
+
+  function run(){
+    $('rows').innerHTML='';rows=[];$('run').disabled=true;var s=$('sum');s.style.display='none';
+    var c1=row('1 · Proxy reachable'),c2=row('2 · AIQ accepts your API key (ping)'),c3=row('3 · Venues (stores)'),c4=row('4 · Products filtered by store'),c5=row('5 · Customer login endpoint reaches AIQ');
+    var venues=[],pick=null;
+    call('GET','/ping').then(function(r){
+      if(r.netErr){set(c1,'fail','NO','Could not reach '+esc(BASE)+'/ping ('+esc(r.netErr)+'). '+NOT_AIQ);set(c2,'wait','SKIPPED','');throw 0}
+      if(r.status===404||(r.json===undefined&&r.status<400)){set(c1,'fail','NO',NOT_AIQ,r.text.slice(0,300));set(c2,'wait','SKIPPED','');throw 0}
+      if(r.status===502){set(c1,'fail','NO','The proxy could not reach AIQ (HTTP 502): internet/firewall on the server.',r.text);set(c2,'wait','SKIPPED','');throw 0}
+      set(c1,'pass','YES','Your /aiq proxy answered in '+r.ms+' ms.');
+      if(r.status===200)set(c2,'pass','YES · 200','AIQ answered with your key. <b>This proves the AIQ backend is being reached.</b>',r.json||r.text);
+      else if(r.status===401||r.status===403)set(c2,'fail',r.status,'AIQ answered but rejected the key. Check AIQ_API_KEY in .env (no quotes/spaces) and restart the proxy.',r.json||r.text);
+      else set(c2,'warn',r.status,'Unexpected answer from AIQ.',r.json||r.text);
+      if(r.status!==200)throw 0;
+      return call('GET','/venues');
+    }).then(function(r){
+      venues=arr(r.json);
+      if(r.status!==200||!venues.length){set(c3,'fail',r.status||'ERR','No venues returned.',r.json||r.text);throw 0}
+      var names=venues.map(function(v){return esc(v.name)+' <small>('+esc(v.id)+')</small>'}).join('<br>');
+      var want=venues.filter(function(v){return /Rockland|White Plains|Queens - |- Queens/i.test(v.name)});
+      set(c3,'pass',venues.length+' found',names,venues.map(function(v){return{id:v.id,name:v.name}}));
+      pick=venues.filter(function(v){return /Rockland/i.test(v.name)})[0]||venues[0];
+      return call('GET','/products','venueId='+encodeURIComponent(pick.id)+'&enable=true&limit=25');
+    }).then(function(r){
+      var p=arr(r.json),other=p.filter(function(x){return x.venue&&String(x.venue)!==String(pick.id)}).length;
+      if(r.status!==200)set(c4,'fail',r.status,'Products call failed.',r.json||r.text);
+      else if(!p.length)set(c4,'warn','0 rows','AIQ answered but this store returned no products.',r.json);
+      else if(other)set(c4,'fail','FILTER IGNORED',other+' of '+p.length+' products belong to other stores, so the store filter is not working.',p.slice(0,3).map(function(x){return{name:x.name,venue:x.venue}}));
+      else set(c4,'pass','YES · '+p.length,'All '+p.length+' products belong to <b>'+esc(pick.name)+'</b> (total in AIQ: '+((r.json&&r.json.count)||'?')+'). First: '+esc(p[0].name),p.slice(0,3).map(function(x){return{name:x.name,price:x.price,venue:x.venue}}));
+      return call('POST','/auth/login','',{username:'aiq-check@invalid.example',password:'not-a-real-password'});
+    }).then(function(r){
+      if(r.netErr)set(c5,'fail','NO','Network error: '+esc(r.netErr));
+      else if(r.status===502)set(c5,'fail','NO','Proxy could not reach AIQ.',r.text);
+      else if(r.status===404&&r.json===undefined)set(c5,'fail','NO',NOT_AIQ,r.text.slice(0,300));
+      else if(r.status===200)set(c5,'warn','200','AIQ accepted a fake login?! Unexpected, check with AIQ.',r.json);
+      else if(r.json!==undefined)set(c5,'pass','YES · '+r.status,'AIQ answered and <b>rejected the fake login, as it should</b>. So <code>/auth/login</code> reaches AIQ. With real customer credentials it returns a token.',r.json);
+      else set(c5,'warn',r.status,'Answered, but not in AIQ\'s JSON format.',r.text.slice(0,300));
+    }).catch(function(e){if(e!==0)console.error(e)}).then(function(){
+      rows.forEach(function(r){if(!r.kind)set(r,'wait','SKIPPED','')});
+      var bad=rows.filter(function(r){return r.kind==='fail'}).length,ok=rows.filter(function(r){return r.kind==='pass'}).length;
+      s.style.display='block';s.style.background=bad?'#fbe3df':'#e4f7d4';s.style.color=bad?'#c0392b':'#2d6a3e';
+      s.textContent=bad?bad+' check(s) failed. Fix the first red row, then run again.':'All '+ok+' checks passed: your site is talking to AIQ\'s backend.';
+      $('run').disabled=false;
+    });
+  }
+  $('run').onclick=run;
+})();
+</script></body></html>

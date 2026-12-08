@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIQ API Test Console</title>
+<style>
+:root{--bg:#eeece6;--ink:#171b26;--card:#fff;--mint:#c6f2a8;--yellow:#f6e63a;--line:#dad6ca}
+@media(prefers-color-scheme:dark){:root{--bg:#10131b;--ink:#eef0f4;--card:#1b2030;--line:#2c3347}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
+main{max-width:900px;margin:auto;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h1{font-size:1.4rem;margin:0}label{font-size:.8rem;font-weight:600;display:block;margin:8px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+button{padding:11px 14px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;min-height:44px}
+button.y{background:var(--yellow);color:#171b26}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
+.ok{background:#c6f2a8;color:#12301a}.bad{background:#ffd0d0;color:#5a0f0f}
+pre{margin:10px 0 0;padding:12px;background:rgba(127,127,127,.12);border-radius:10px;overflow:auto;max-height:380px;font-size:.78rem}
+small{opacity:.7}
+</style></head><body><main>
+<div class="card"><h1>AIQ API Test Console</h1>
+<small>Tests the AIQ Ecommerce (Blueprint) API: <code>api.dispenseapp.com/2023-03</code></small>
+<label>Mode</label>
+<select id="mode"><option value="proxy">Proxy (recommended — key stays on server)</option><option value="direct">Direct (paste key here — testing only)</option></select>
+<div id="keyRow" hidden><label>API key (kept in memory only)</label><input id="key" type="password" placeholder="your AIQ API key" autocomplete="off"></div>
+<div class="row" style="margin-top:12px">
+<button class="y" data-t="ping">1 · Ping (test key)</button>
+<button data-t="venues">2 · List venues</button>
+<button data-t="categories">3 · Categories</button>
+<button data-t="products">4 · Products</button>
+</div>
+<label>Query params — run “List venues” first and venueId is filled in for you (categories &amp; products need it)</label>
+<input id="params" placeholder="key=value&key=value">
+</div>
+<div class="card" id="out" aria-live="polite"><small>Run a test to see the result.</small></div>
+</main>
+<script src="aiq-api.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function cfg(){ if($('mode').value==='proxy') AIQ.init({base:'/aiq',key:''}); else AIQ.init({base:'https://api.dispenseapp.com/2023-03',key:$('key').value.trim()}); }
+$('mode').onchange=function(){$('keyRow').hidden=this.value!=='direct'};
+function params(){var o={};($('params').value||'').split('&').forEach(function(p){var a=p.split('=');if(a[0])o[decodeURIComponent(a[0])]=decodeURIComponent(a[1]||'')});return o}
+function show(name,r,isErr){
+  $('out').innerHTML='<b>'+name+'</b> <span class="badge '+(r.ok?'ok':'bad')+'">'+(r.status||'ERR')+(r.ms?' · '+r.ms+' ms':'')+'</span><pre></pre>';
+  $('out').querySelector('pre').textContent=typeof r.data==='string'?r.data:JSON.stringify(r.data,null,2);
+}
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){
+  cfg(); var t=b.dataset.t; $('out').innerHTML='<small>Calling '+t+'…</small>';
+  AIQ[t](t==='ping'?undefined:params()).then(function(r){show(t,r);if(t==='venues'){var d=r.data,a=Array.isArray(d)?d:(d&&(d.data||d.items||d.results||d.venues))||[];if(a[0]&&a[0].id&&!$('params').value)$('params').value='venueId='+a[0].id;}}).catch(function(e){
+    if(e.result) show(t,e.result,true);
+    else $('out').innerHTML='<span class="badge bad">Network/CORS error</span><pre>'+e.message+'\n\nIf Direct mode is blocked by CORS, use Proxy mode (run: node aiq-proxy.js).</pre>';
+  });
+}});
+</script></body></html>

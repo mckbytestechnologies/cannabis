@@ -1,0 +1,120 @@
+/* ===== RESPONSIVE PATCH — load AFTER the main <style> block ===== */
+
+/* ---- global safety ---- */
+html{overflow-x:hidden}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.logo img{height:100%;width:100%}
+@supports not (height:1svh){
+  .hero{height:clamp(360px,78vh,900px)}
+  .film{height:clamp(240px,50vh,500px)}
+}
+.journal-track,.cat-track{overscroll-behavior-x:contain}
+
+/* ---- logo scales with header height at every size ---- */
+.logo{width:calc(var(--head) - 4px);height:calc(var(--head) - 4px)}
+
+/* ---- ultra-wide / TV ---- */
+@media(min-width:1700px){
+  :root{--wrapW:min(1560px,100% - 64px)}
+  .bar{width:min(1700px,100%)}
+  .hero{height:clamp(640px,74svh,980px)}
+}
+@media(min-width:2200px){
+  html{font-size:112.5%}
+}
+
+/* ---- small laptops / large tablets landscape: collapse nav earlier ---- */
+@media(max-width:1180px){
+  :root{--head:64px}
+  .bar{display:flex;justify-content:space-between;align-items:center;padding-inline:16px}
+  .burger{display:inline-flex!important;align-items:center;justify-content:center}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--dark);padding:6px 20px 18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.5);max-height:calc(100dvh - var(--head));overflow-y:auto}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem}
+  nav.main a:after{display:none}
+  .wyld-newsletter{grid-column:span 2}
+}
+
+/* ---- tablet ---- */
+@media(max-width:960px){
+  .logo{width:52px;height:52px}
+  .pdp{overflow-x:clip}
+  .gallery .main{min-height:0}
+  .info{max-width:640px;margin-inline:auto;width:100%}
+  .tagline{max-width:none}
+  .drawer{width:min(420px,100%);height:100dvh}
+  .df{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .wyld-title{word-break:break-word}
+}
+
+/* ---- phones ---- */
+@media(max-width:768px){
+  .stores-head h2{font-size:clamp(1.6rem,7vw,2.2rem)}
+  .location-card .store-shop{min-height:44px;display:grid;place-items:center}
+  .film video{object-position:center}
+  .j-head,.cat-head{align-items:center}
+  .wyld-title{font-size:clamp(1.8rem,8.5vw,2.6rem)}
+  .store-row .st-info{min-width:0}
+  .st-live{white-space:normal}
+}
+@media(max-width:600px){
+  .add-btn{white-space:normal;line-height:1.2}
+  .add-btn .t{justify-content:center}
+  .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .packs .pack small,.packs .pack em{display:block;margin-top:2px}
+  .toast{grid-template-columns:auto minmax(0,1fr) auto}
+  .toast .act{display:none}
+  .toast .act:only-of-type{display:block}
+  .marquee{font-size:11px}
+  .track span:after{margin:0 22px}
+}
+
+/* ---- very small phones (320–360) ---- */
+@media(max-width:360px){
+  #locLabel{display:none}
+  .icons .location-btn{padding:8px;border-radius:50%;min-width:40px;min-height:40px;justify-content:center}
+  .icons .location-btn svg{width:16px;height:16px}
+  .logo{width:42px;height:42px}
+  .grid{grid-template-columns:1fr;gap:28px}
+  .p-img{height:200px}
+  .cat-card,.j-card{flex-basis:92%}
+  .wyld-cols{grid-template-columns:1fr}
+  .packs .pack b{font-size:.62rem}
+  .location-card{grid-template-columns:minmax(0,1fr) 84px}
+  .wyld-bottom-links{gap:8px 14px}
+}
+
+/* ---- foldables / narrow-tall screens ---- */
+@media(max-width:380px) and (min-height:800px){
+  .hero{height:clamp(320px,44svh,440px)}
+}
+
+/* ---- landscape phones ---- */
+@media(max-height:500px) and (orientation:landscape){
+  .hero{height:clamp(260px,80svh,340px)}
+  .film{height:220px}
+  .pdp{padding:24px 0}
+  .faq,.journal{padding-block:40px}
+  .toasts{bottom:8px}
+  .loc-fab{width:42px;height:42px}
+  .location-dropdown{left:50%;right:auto;top:50%;bottom:auto;width:min(620px,calc(100vw - 32px));max-height:94dvh;border-radius:20px;transform:translate(-50%,-46%) scale(.96)}
+  .location-dropdown.show{transform:translate(-50%,-50%) scale(1)}
+  .location-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .location-card{display:flex}
+  .store-shop{grid-row:auto}
+}
+
+/* ---- touch devices: no sticky hover states ---- */
+@media(hover:none){
+  .store-row:hover{background:transparent;color:var(--dark)}
+  .store-row:hover .st-name h3{color:inherit}
+  .store-row:hover .st-name p,.store-row:hover .st-rate{color:var(--muted)}
+  .store-row:hover .st-rate b{color:var(--dark)}
+  .store-row:hover .st-svc span{border-color:var(--line)}
+  .store-row:hover .st-go{background:var(--dark);color:var(--mint);transform:none}
+  .store-row:hover:before,.store-row:hover+.store-row:before{opacity:1}
+  .store-row:active{background:var(--dark);color:#fff}
+  .product:hover .p-img img,.cat-card:hover,.j-card:hover,.j-card:hover img,.location-card:hover{transform:none}
+  .cat-card:hover img{transform:translateX(-50%) rotate(-8deg)}
+  .pack:hover,.add-btn:hover,.faq-cta:hover{transform:none}
+}

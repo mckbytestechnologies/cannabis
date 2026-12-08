@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171b26">
+<title>FAQ – General Admission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14101f;--plum:#2a1138;--muted:#6b6483;--paper:#f6f4fb;--card:#fff;--violet:#5b2bd6;--green:#16a36a;--line:#e7e3ee;
+  --bar:40px;--head:76px;--touch:44px;
+  --dark:#171b26;--mint:#c6f2a8;--yellow:#f6e63a;--stucco:#ece9e1;--kraft:#c9a874;--tape:#2f8fc4;
+  --font:"Inter",system-ui,sans-serif;
+  --paper:#eeece6;--line:#dad6ca;--cream:#ece9e1;--red:#f6e63a;
+  --muted:#5d6370;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;overflow-x:hidden;min-height:100dvh}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:var(--touch);min-width:var(--touch)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+body *{font-family:var(--font),system-ui,sans-serif!important}
+
+/* ---------- marquee + header ---------- */
+.marquee{background:var(--dark);color:var(--mint);height:var(--bar);overflow:hidden;display:flex;align-items:center;font-size:clamp(11px,2.6vw,13px);font-weight:700}
+.track{display:flex;white-space:nowrap;width:max-content;animation:scroll 38s linear infinite}
+.track span{display:inline-flex}.track span:after{content:"•";margin:0 38px;font-size:11px}
+.track a{text-decoration:underline;color:var(--yellow)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+header.site{position:sticky;top:0;z-index:60;height:var(--head);margin-bottom:calc(var(--head)*-1);color:#fff;transition:background .25s,backdrop-filter .25s}
+header.site.scrolled{background:rgba(23,27,38,.92);backdrop-filter:blur(14px)}
+.bar{height:100%;width:min(1500px,100%);margin-inline:auto;padding-inline:clamp(16px,4.2vw,64px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.logo img{height:clamp(48px,8vw,80px);width:auto;display:block}
+nav.main{display:flex;gap:clamp(16px,2.6vw,38px)}
+nav.main a{font-weight:700;text-transform:uppercase;padding:6px 0;position:relative;font-size:clamp(.78rem,1.6vw,.95rem)}
+nav.main a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+nav.main a:hover:after,nav.main a.active:after{transform:scaleX(1)}
+.icons{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.6vw,20px)}
+.icons button{background:none;border:0;color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem}
+.icons svg{width:24px;height:24px}
+.n{display:inline-block;min-width:1ch}
+.burger{display:none!important}
+.icons .location-btn{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--dark);border:0;border-radius:99px;padding:10px 18px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:transform .15s,background .2s}
+.icons .location-btn:hover{transform:translateY(-2px);background:var(--mint)}
+.icons .location-btn svg{width:15px;height:15px;flex-shrink:0}
+#locLabel{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+
+/* ---------- page hero ---------- */
+.faq-hero{position:relative;background:var(--dark) url('assest/h1-bg.gif') center/cover no-repeat;padding:calc(var(--head) + clamp(48px,7vw,96px)) 0 clamp(48px,7vw,80px);overflow:hidden;color:#fff}
+.faq-hero:before{content:"";position:absolute;inset:0;background:rgba(23,27,38,.85);z-index:0}
+.faq-hero:after{content:"";position:absolute;right:-10%;top:-20%;width:50%;height:140%;background:radial-gradient(circle,rgba(198,242,168,.12),transparent 60%);pointer-events:none;z-index:0}
+.faq-hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,56px);align-items:end}
+.faq-hero .crumb{display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#aab0bd;margin-bottom:16px}
+.faq-hero .crumb a{color:#aab0bd;transition:color .2s}
+.faq-hero .crumb a:hover{color:var(--yellow)}
+.faq-hero .crumb .sep{opacity:.5}
+.faq-hero .crumb .current{color:var(--mint)}
+.faq-hero .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--dark);font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.faq-hero .kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dark)}
+.faq-hero h1{font-family:var(--font);font-weight:800;font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.035em;color:#fff;margin-bottom:14px;max-width:14ch}
+.faq-hero h1 em{font-style:normal;color:var(--mint)}
+.faq-hero .lead{color:#d9dde6;font-size:clamp(.95rem,2vw,1.1rem);max-width:52ch;line-height:1.6}
+.faq-hero .meta-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:22px 24px;backdrop-filter:blur(10px);display:grid;gap:14px}
+.faq-hero .meta-card .row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.82rem}
+.faq-hero .meta-card .row .k{color:#aab0bd;font-weight:500}
+.faq-hero .meta-card .row .v{color:var(--mint);font-weight:700}
+.faq-hero .meta-card .row .v.yellow{color:var(--yellow)}
+.faq-hero .meta-card .divider{height:1px;background:rgba(255,255,255,.12)}
+
+/* ---------- main FAQ section ---------- */
+.faq-main{padding:clamp(48px,6vw,88px) 0 clamp(56px,7vw,96px)}
+.faq-layout{display:grid;grid-template-columns:280px 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+
+/* sticky TOC */
+.toc{position:sticky;top:calc(var(--head) + 20px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;max-height:calc(100vh - var(--head) - 40px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.toc::-webkit-scrollbar{width:6px}
+.toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.toc .toc-title{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:2px}
+.toc-list a{display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:500;color:var(--dark);padding:8px 10px;border-radius:8px;transition:background .2s,color .2s;line-height:1.3}
+.toc-list a:hover{background:var(--stucco)}
+.toc-list a.active{background:var(--dark);color:var(--mint)}
+.toc-list a .num{font-size:.66rem;font-weight:800;color:var(--muted);flex-shrink:0;min-width:20px;letter-spacing:.02em}
+.toc-list a.active .num{color:var(--yellow)}
+
+/* FAQ accordion */
+.faq-list{display:grid;gap:12px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s,box-shadow .2s,background .3s}
+.faq-item:hover{border-color:var(--dark);box-shadow:0 10px 24px -16px rgba(23,27,38,.2)}
+.faq-item.open{border-color:var(--dark);box-shadow:0 16px 40px -20px rgba(23,27,38,.25)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;width:100%;padding:20px 24px;background:none;border:0;text-align:left;font-size:clamp(.95rem,2vw,1.05rem);font-weight:700;color:var(--dark);cursor:pointer;gap:16px;transition:color .2s;font-family:inherit;line-height:1.35}
+.faq-q:hover{color:var(--tape)}
+.faq-item.open .faq-q{color:var(--dark)}
+.faq-q .q-txt{display:flex;align-items:flex-start;gap:14px;flex:1;min-width:0}
+.faq-q .q-num{font-size:.72rem;font-weight:800;color:var(--kraft);flex-shrink:0;font-family:var(--font);line-height:1.4;min-width:22px}
+.faq-item.open .q-num{color:var(--dark)}
+.faq-q .q-icon{width:32px;height:32px;border-radius:50%;background:var(--stucco);display:grid;place-items:center;flex-shrink:0;transition:transform .3s,background .2s}
+.faq-q .q-icon svg{width:14px;height:14px;stroke:var(--dark);fill:none;stroke-width:2.5;transition:transform .3s}
+.faq-item.open .q-icon{background:var(--dark);transform:rotate(45deg)}
+.faq-item.open .q-icon svg{stroke:var(--mint)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:#3b3f4a;font-size:clamp(.88rem,1.8vw,.95rem);line-height:1.7}
+.faq-a p{padding:0 24px 22px 62px}
+.faq-a a{color:var(--dark);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.faq-a a:hover{color:var(--kraft)}
+
+/* FAQ CTA banner */
+.faq-cta{margin-top:32px;background:var(--dark);border-radius:24px;padding:clamp(28px,5vw,44px);color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.faq-cta:before{content:"";position:absolute;right:-10%;top:-40%;width:60%;height:180%;background:radial-gradient(circle,rgba(198,242,168,.18),transparent 60%);pointer-events:none}
+.faq-cta:after{content:"";position:absolute;left:-8%;bottom:-30%;width:40%;height:120%;background:radial-gradient(circle,rgba(246,230,58,.1),transparent 60%);pointer-events:none}
+.faq-cta > *{position:relative;z-index:1}
+.faq-cta .cta-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(198,242,168,.15);border:1px solid rgba(198,242,168,.3);color:var(--mint);font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:12px}
+.faq-cta .cta-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+.faq-cta h3{font-weight:800;font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.15;letter-spacing:-.02em;color:#fff;margin-bottom:8px}
+.faq-cta h3 em{font-style:normal;color:var(--mint)}
+.faq-cta p{color:#d9dde6;font-size:.9rem;max-width:52ch;margin-bottom:16px}
+.faq-cta .cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+.faq-cta .btn-primary{background:var(--yellow);color:var(--dark);border:0;border-radius:99px;padding:14px 26px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s;display:inline-flex;align-items:center;gap:8px}
+.faq-cta .btn-primary:hover{background:var(--mint);transform:translateY(-2px)}
+.faq-cta .btn-primary svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.faq-cta .phone-stack{display:flex;flex-direction:column;gap:6px;font-size:.75rem;color:#aab0bd;text-align:right}
+.faq-cta .phone-stack .phone-num{color:var(--yellow);font-weight:700;font-size:.92rem}
+.faq-cta .phone-stack .phone-store{font-weight:600;color:#d9dde6}
+
+/* ---------- secondary FAQ grid ---------- */
+.faq-more{padding:0 0 clamp(56px,7vw,96px);background:var(--stucco)}
+.faq-more .wrap{padding-top:clamp(48px,6vw,80px)}
+.faq-more .sec-head{margin-bottom:clamp(24px,4vw,40px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--font);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1;letter-spacing:-.02em;color:var(--dark)}
+.sec-head p{color:var(--muted);font-size:clamp(.85rem,1.8vw,.95rem);max-width:52ch;margin-top:6px}
+.more-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.more-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.more-item:hover{border-color:var(--dark)}
+.more-item.open{border-color:var(--dark);box-shadow:0 10px 24px -16px rgba(23,27,38,.2)}
+.more-q{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 20px;background:none;border:0;text-align:left;font-size:.9rem;font-weight:700;color:var(--dark);cursor:pointer;gap:12px;font-family:inherit;line-height:1.35;transition:background .2s}
+.more-q:hover{background:var(--stucco)}
+.more-q .more-icon{width:24px;height:24px;border-radius:50%;background:var(--stucco);display:grid;place-items:center;flex-shrink:0;transition:transform .3s,background .2s}
+.more-q .more-icon svg{width:12px;height:12px;stroke:var(--dark);fill:none;stroke-width:2.5;transition:transform .3s}
+.more-item.open .more-icon{background:var(--dark);transform:rotate(45deg)}
+.more-item.open .more-icon svg{stroke:var(--mint)}
+.more-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted);font-size:.85rem;line-height:1.65}
+.more-a p{padding:0 20px 18px}
+
+/* ---------- blog ---------- */
+.faq-blog{padding:clamp(56px,7vw,96px) 0;background:var(--paper)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blog-card{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -22px rgba(23,27,38,.3)}
+.blog-photo{aspect-ratio:16/10;overflow:hidden;background:var(--dark)}
+.blog-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.blog-card:hover .blog-photo img{transform:scale(1.06)}
+.blog-body{padding:clamp(16px,2.4vw,22px);display:flex;flex-direction:column;gap:8px;flex:1}
+.blog-body .cat{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kraft)}
+.blog-body h3{font-weight:800;font-size:clamp(1rem,2vw,1.15rem);line-height:1.15;text-transform:uppercase;letter-spacing:-.01em;color:var(--dark)}
+.blog-body p{color:var(--muted);font-size:.82rem;line-height:1.55;flex:1}
+.blog-body .meta{color:var(--muted);font-size:.72rem;display:flex;gap:10px;padding-top:10px;border-top:1px solid var(--line);margin-top:auto}
+
+/* ---------- footer ---------- */
+footer.wyld-foot{background:#0a2d1c url('assest/h1-bg.gif') center/cover no-repeat;color:#fff;padding:80px 0 40px;position:relative;overflow:hidden;margin-top:0}
+footer.wyld-foot .wrap{position:relative;z-index:2;width:min(1400px,100% - 32px);margin-inline:auto}
+.wyld-logo{margin-bottom:24px}
+.wyld-logo img{width:150px;height:60px;object-fit:contain}
+.wyld-title{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(3rem,6vw,5.5rem);line-height:1;margin-bottom:12px;letter-spacing:-.01em}
+.wyld-sub{font-size:1.5rem;font-weight:500;margin-bottom:60px;color:#d4ded8}
+.wyld-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin-bottom:80px}
+.wyld-col h4{font-family:"Barlow Condensed",sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.2)}
+.wyld-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.wyld-col a{font-size:.9rem;font-weight:500;color:#d4ded8;transition:color .2s;display:inline-block;padding:2px 0}
+.wyld-col a:hover{color:#fff}
+.wyld-newsletter p{font-size:.9rem;color:#d4ded8;margin-bottom:16px;line-height:1.4}
+.wyld-input-group{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:4px;overflow:hidden}
+.wyld-input-group input{flex:1;min-width:0;background:transparent;border:0;padding:12px 16px;color:#fff;font-size:.9rem;outline:none}
+.wyld-input-group input::placeholder{color:rgba(255,255,255,.5)}
+.wyld-input-group button{background:transparent;border:0;padding:0 16px;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s;min-height:44px}
+.wyld-input-group button:hover{background:rgba(255,255,255,.1)}
+.wyld-input-group button svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none}
+.wyld-bottom{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#a9b8ae;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;gap:16px;flex-wrap:wrap}
+.wyld-bottom-links{display:flex;gap:24px;flex-wrap:wrap}
+.wyld-bottom a:hover{color:#fff}
+.wyld-friends{display:flex;align-items:center;gap:8px}
+.wyld-age{width:32px;height:32px;border-radius:50%;border:1px solid #a9b8ae;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.9rem;margin-right:16px;flex:none}
+.wyld-flower{position:absolute;right:-5%;top:-40%;width:45%;max-width:700px;pointer-events:none;z-index:1;background:url('assest/footer.png') center/contain no-repeat;height:80%;opacity:0.9;mix-blend-mode:screen}
+footer.wyld-foot:before{content:"";position:absolute;inset:0;background:rgba(23,27,38,.72);z-index:0;pointer-events:none}
+.wyld-title{color:var(--mint)}
+.wyld-sub{color:var(--yellow)}
+.wyld-col a,.wyld-newsletter p{color:#d9dde6}
+
+/* ---------- location popup ---------- */
+.loc-veil{position:fixed;inset:0;background:rgba(23,27,38,.6);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:1000}
+.loc-veil.show{opacity:1;visibility:visible}
+.location-dropdown{position:fixed;left:50%;top:50%;width:min(580px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow-y:auto;padding:28px;background:var(--stucco);color:var(--dark);border-radius:28px;box-shadow:0 30px 70px -20px rgba(23,27,38,.55);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-46%) scale(.96);transition:opacity .3s,transform .3s,visibility .3s;z-index:1001}
+.location-dropdown.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.location-popup-head{position:relative;margin-bottom:20px;padding-right:48px}
+.location-kicker{display:inline-block;background:var(--dark);color:var(--mint);font-size:.7rem;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:99px}
+.location-popup-head h3{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:14px 0 6px;color:var(--dark)}
+.location-popup-head p{color:var(--muted);font-size:.9rem}
+.location-close{position:absolute;right:0;top:0;width:40px;height:40px;border:0;border-radius:50%;background:var(--dark);color:var(--mint);font-size:22px;line-height:1;display:grid;place-items:center;transition:background .2s,transform .25s}
+.location-close:hover{background:#2a3042;transform:rotate(90deg)}
+.location-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.location-card{background:var(--dark);color:#fff;border-radius:20px;padding:18px 14px;min-width:0;display:flex;flex-direction:column;transition:transform .25s}
+.location-card:hover{transform:translateY(-4px)}
+.location-card.active{outline:3px solid var(--yellow);outline-offset:2px}
+.location-card h4{font-size:1.05rem;font-weight:800;margin-bottom:8px;color:var(--mint)}
+.store-status{font-size:.72rem;color:var(--mint);margin-bottom:6px;line-height:1.35}
+.store-rating{font-size:.72rem;font-weight:600;color:#d9dde6;margin-bottom:16px;line-height:1.35}
+.store-rating::first-letter{color:var(--yellow)}
+.store-shop{margin-top:auto;width:100%;padding:11px 8px;border:0;border-radius:99px;background:var(--yellow);color:var(--dark);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:transform .15s,background .2s;text-align:center}
+.store-shop:hover{transform:translateY(-2px);background:var(--mint)}
+.store-shop:active{transform:scale(.97)}
+a.store-shop{display:block;text-align:center}
+.location-divider{display:flex;align-items:center;gap:12px;margin:22px 0 14px;color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.location-divider::before,.location-divider::after{content:"";flex:1;height:1px;background:#d8d4c8}
+.location-zip-form{display:flex;gap:8px}
+.location-zip-form input{flex:1;min-width:0;height:48px;border:1px solid #d8d4c8;background:#fff;border-radius:99px;padding:0 20px;font-size:.9rem;color:var(--dark);outline:none}
+.location-zip-form input:focus{border-color:var(--dark)}
+.location-zip-form button{flex-shrink:0;background:var(--dark);color:var(--mint);border:0;border-radius:99px;padding:0 22px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .2s}
+.location-zip-form button:hover{background:#2a3042}
+.location-note{font-size:.72rem;color:var(--muted);margin-top:14px}
+.location-feedback{font-size:.78rem;color:#2d6a3e;margin-top:8px;min-height:1em}
+.loc-fab{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:240;width:56px;height:56px;border-radius:50%;border:0;background:var(--dark);color:var(--mint);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(23,27,38,.6),0 0 0 3px var(--yellow);transition:transform .2s,opacity .25s,visibility .25s}
+.loc-fab:hover{transform:translateY(-50%) scale(1.08)}
+.loc-fab:active{transform:translateY(-50%) scale(.95)}
+.loc-fab svg{width:24px;height:24px}
+.loc-fab:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--yellow);animation:fabping 2.4s ease-out infinite;pointer-events:none}
+.loc-fab.hide{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes fabping{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.loc-fab:before{animation:none}}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+  .faq-hero .wrap{grid-template-columns:1fr;gap:28px;align-items:start}
+  .faq-hero .meta-card{max-width:520px}
+  .faq-layout{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;order:-1}
+  .toc .toc-title{padding-bottom:0;border-bottom:0;margin-bottom:8px}
+  .toc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}
+  .toc-list a{padding:6px 10px;font-size:.78rem}
+}
+@media(max-width:960px){
+  :root{--head:64px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-inline:16px}
+  .logo img{height:48px}
+  .burger{display:inline-flex!important;align-items:center;justify-content:center}
+  .icons{gap:10px}
+  .icons button{padding:6px}
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--dark);padding:6px 20px 18px;box-shadow:0 20px 30px -20px rgba(0,0,0,.5);max-height:calc(100dvh - var(--head));overflow-y:auto}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.9rem}
+  nav.main a:after{display:none}
+  #searchBtn{display:none}
+  .wyld-cols{grid-template-columns:repeat(3,1fr)}
+  .wyld-flower{width:70%;right:-20%;top:-5%}
+  .wyld-bottom{flex-direction:column;gap:16px;align-items:flex-start}
+  .location-dropdown{max-height:88dvh;border-radius:24px 24px 0 0;left:0;right:0;top:auto;bottom:0;width:100%;transform:translateY(100%)}
+  .location-dropdown.show{transform:none}
+  .location-cards{grid-template-columns:1fr}
+  .location-card{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:10px;align-items:center;padding:12px 14px}
+  .location-card h4{grid-column:1}
+  .store-status,.store-rating{grid-column:1;margin-bottom:0}
+  .store-shop{grid-column:2;grid-row:1/span 3;margin-top:0;padding:10px 4px;font-size:.66rem}
+  .loc-fab{right:10px;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:none;width:48px;height:48px}
+  .loc-fab:hover{transform:scale(1.08)}
+  .loc-fab:active{transform:scale(.95)}
+  .loc-fab svg{width:22px;height:22px}
+  .faq-hero{padding-top:calc(var(--head) + 40px)}
+  .faq-cta{grid-template-columns:1fr;gap:20px}
+  .faq-cta .phone-stack{text-align:left;align-items:flex-start}
+  .blog-grid{grid-template-columns:repeat(2,1fr)}
+  .more-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  :root{--head:60px}
+  .bar{padding-inline:12px;gap:8px}
+  .logo img{height:42px}
+  .icons{gap:4px}
+  .icons button{padding:6px;min-width:40px;min-height:40px}
+  .icons svg{width:22px;height:22px}
+  .icons .location-btn{padding:8px 10px;font-size:.58rem;gap:5px;min-width:0}
+  .icons .location-btn svg{width:12px;height:12px}
+  #locLabel{max-width:70px}
+  .faq-hero h1{font-size:1.9rem}
+  .faq-hero .lead{font-size:.92rem}
+  .faq-q{padding:16px 18px;font-size:.88rem}
+  .faq-q .q-txt{gap:10px}
+  .faq-q .q-icon{width:28px;height:28px}
+  .faq-a p{padding:0 18px 18px 46px;font-size:.85rem}
+  .toc-list{grid-template-columns:1fr}
+  .faq-cta{padding:24px 20px;border-radius:20px}
+  .blog-grid{grid-template-columns:1fr}
+  .more-q{padding:14px 16px;font-size:.85rem}
+  .more-a p{padding:0 16px 14px;font-size:.82rem}
+  .wyld-cols{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .wyld-bottom-links{flex-wrap:wrap;gap:8px 16px}
+  .wyld-sub{font-size:1.15rem;margin-bottom:36px}
+  .wyld-title{font-size:2rem}
+  .wyld-flower{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Location popup -->
+<div class="loc-veil" id="locVeil"></div>
+<div class="location-dropdown" id="locationDropdown" role="dialog" aria-modal="true" aria-labelledby="locTitle">
+  <div class="location-popup-head">
+    <span class="location-kicker">CHOOSE YOUR STORE</span>
+    <h3 id="locTitle">Where are we headed?</h3>
+    <p>Tap your store to shop its menu.</p>
+    <button type="button" class="location-close" id="locationClose" aria-label="Close">&times;</button>
+  </div>
+  <div class="location-cards">
+    <div class="location-card">
+      <h4>Rockland</h4>
+      <p class="store-status">● Order now · ready 9am</p>
+      <p class="store-rating">★ 5.0 · 1,348 reviews</p>
+      <a class="store-shop" href="rockland-menu.html" data-location="Rockland">Shop</a>
+    </div>
+    <div class="location-card">
+      <h4>White Plains</h4>
+      <p class="store-status">● Order now · ready 9am</p>
+      <p class="store-rating">★ 5.0 · 4,209 reviews</p>
+      <a class="store-shop" href="white-plains-menu.html" data-location="White Plains">Shop</a>
+    </div>
+    <div class="location-card">
+      <h4>Queens</h4>
+      <p class="store-status">● Order now · ready 9am</p>
+      <p class="store-rating">★ 4.9 · 502 reviews</p>
+      <a class="store-shop" href="queens-menu.html" data-location="Queens">Shop</a>
+    </div>
+  </div>
+  <div class="location-divider"><span>OR FIND MY STORE BY ZIP</span></div>
+  <form class="location-zip-form" id="locationZipForm">
+    <input type="text" id="locationZip" placeholder="ZIP code, e.g. 10952" maxlength="5" inputmode="numeric" aria-label="ZIP code">
+    <button type="submit">Check ZIP</button>
+  </form>
+  <p class="location-note">Prepaid by bank (AeroPay / CanPay) · ID checked at the door · 21+</p>
+  <p class="location-feedback" id="locationFeedback" aria-live="polite"></p>
+</div>
+<button type="button" class="loc-fab" id="locFab" aria-label="Choose your store" title="Choose your store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+
+<div class="marquee"><div class="track"></div></div>
+
+<!-- Header -->
+<header class="site" id="site">
+  <div class="bar">
+    <a href="index.html" class="logo" aria-label="General Admission home"><img alt="General Admission" src="assest/logo.avif"></a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="delivery.html">Delivery</a>
+      <a href="#">Pickup</a>
+      <a href="#">Curbside</a>
+      <a href="#">About</a>
+      <a href="index.html#locations">Locations</a>
+      <a href="#" class="active">Contact</a>
+    </nav>
+    <div class="icons">
+      <div class="shop-location-wrapper">
+        <button type="button" class="location-btn" id="locationBtn" aria-expanded="false" aria-controls="locationDropdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="locLabel">Location</span>
+        </button>
+      </div>
+      <button type="button" id="searchBtn" aria-label="Shop products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button type="button" id="wishBtn" aria-label="Open wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg><span class="n" id="wcount">0</span></button>
+      <button type="button" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n" id="count">0</span></button>
+      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="faq-hero">
+    <div class="wrap">
+      <div>
+        <div class="crumb">
+          <a href="index.html">Home</a>
+          <span class="sep">›</span>
+          <span class="current">FAQ</span>
+        </div>
+        <span class="kicker">Help Center</span>
+        <h1>Frequently asked <em>questions.</em></h1>
+        <p class="lead">Everything you need to know about shopping with Cannabis Realm of NY — in store, for pickup, or by delivery.</p>
+      </div>
+      <div class="meta-card">
+        <div class="row"><span class="k">Licensed by</span><span class="v yellow">NY OCM</span></div>
+        <div class="divider"></div>
+        <div class="row"><span class="k">Adults</span><span class="v">21+ with ID</span></div>
+        <div class="divider"></div>
+        <div class="row"><span class="k">Questions</span><span class="v">24 answered</span></div>
+        <div class="divider"></div>
+        <div class="row"><span class="k">Support</span><span class="v">Mon–Sun · store hours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main FAQ -->
+  <section class="faq-main">
+    <div class="wrap">
+      <div class="faq-layout">
+
+        <!-- TOC -->
+        <aside class="toc" aria-label="Jump to question">
+          <div class="toc-title">Jump to</div>
+          <ul class="toc-list">
+            <li><a href="#q1"><span class="num">01</span>Licensed dispensary</a></li>
+            <li><a href="#q2"><span class="num">02</span>What to bring</a></li>
+            <li><a href="#q3"><span class="num">03</span>Locations</a></li>
+            <li><a href="#q4"><span class="num">04</span>Delivery areas</a></li>
+            <li><a href="#q5"><span class="num">05</span>Payment methods</a></li>
+            <li><a href="#q6"><span class="num">06</span>Lab testing</a></li>
+            <li><a href="#q7"><span class="num">07</span>Rewards</a></li>
+            <li><a href="#q8"><span class="num">08</span>Order online</a></li>
+            <li><a href="#q9"><span class="num">09</span>Store hours</a></li>
+            <li><a href="#q10"><span class="num">10</span>Medical cannabis</a></li>
+            <li><a href="#q11"><span class="num">11</span>Returns</a></li>
+            <li><a href="#q12"><span class="num">12</span>Privacy</a></li>
+          </ul>
+        </aside>
+
+        <!-- FAQ list -->
+        <div>
+          <div class="faq-list">
+
+            <div class="faq-item" id="q1">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">01</span>Is Cannabis Realm a licensed dispensary?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Yes. Cannabis Realm is fully licensed by the New York State Office of Cannabis Management for adult-use sales at all locations — license numbers <strong>OCM-RETL-25-000382</strong>, <strong>OCM-CAURD-24-000046</strong> and <strong>OCM-RETL-24-000244</strong> are displayed in every store and in the footer of this site.</p></div>
+            </div>
+
+            <div class="faq-item" id="q2">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">02</span>What do I need to shop or receive a delivery?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>A valid, government-issued photo ID showing you are 21 or older. Our team checks ID at every handoff — in store, at pickup, curbside, and at the door for delivery. Prepaid orders can be placed online through our licensed menu and paid by bank (AeroPay or CanPay). Cash is accepted for in-store pickup.</p></div>
+            </div>
+
+            <div class="faq-item" id="q3">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">03</span>Where are your dispensaries located?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Three locations across New York: <strong>Rockland</strong> (Spring Valley), <strong>White Plains</strong> (Westchester), and <strong>Queens</strong> (New York City). Each store has its own menu, delivery area, and hours — use the location picker at the top of the page to shop the store nearest you.</p></div>
+            </div>
+
+            <div class="faq-item" id="q4">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">04</span>Where do you deliver?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>We currently deliver across <strong>Rockland County, Westchester County, Putnam County, the Bronx, Queens, and Nassau County</strong> — 148 delivery areas in total. Enter your ZIP code on our <a href="delivery.html">delivery page</a> to confirm coverage and find your nearest store.</p></div>
+            </div>
+
+            <div class="faq-item" id="q5">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">05</span>What payment methods do you accept?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>All delivery and curbside orders must be <strong>prepaid by bank</strong> through AeroPay or CanPay. In-store, we accept cash, debit, AeroPay, and CanPay. Credit cards are not accepted per NY OCM regulations — but our team can walk you through AeroPay or CanPay in seconds.</p></div>
+            </div>
+
+            <div class="faq-item" id="q6">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">06</span>Are your products lab tested?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Yes. Every product we sell is tested by a NY-licensed lab for potency, contaminants, pesticides, and heavy metals. Certificates of Analysis (COAs) are available on request in store and via our COA Lookup page.</p></div>
+            </div>
+
+            <div class="faq-item" id="q7">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">07</span>Do you have a rewards program?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Yes — <strong>Realm Rewards</strong>. Earn points on every purchase, unlock birthday bonuses, and get early access to drops. Points can be redeemed in store or online at checkout. Sign up in any store or via your account page.</p></div>
+            </div>
+
+            <div class="faq-item" id="q8">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">08</span>Can I order online for pickup?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Yes. Choose your store from the location picker, shop the live menu, and select <strong>Pickup</strong> or <strong>Curbside</strong> at checkout. You'll get a ready notification when your order is prepared. Pickup orders may be paid in cash, debit, AeroPay, or CanPay at the counter.</p></div>
+            </div>
+
+            <div class="faq-item" id="q9">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">09</span>What are your hours?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Store hours vary slightly by location. In general, we're open <strong>Sun–Wed 11AM–7PM</strong> and <strong>Thu–Sat 11AM–9PM</strong>. Delivery windows follow the same schedule at all three stores. Check individual store pages for holiday hours.</p></div>
+            </div>
+
+            <div class="faq-item" id="q10">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">10</span>Do you offer medical cannabis?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Cannabis Realm is licensed for <strong>adult-use (recreational) sales only</strong>. For medical cannabis in New York, we recommend consulting the NY OCM's list of licensed medical dispensaries.</p></div>
+            </div>
+
+            <div class="faq-item" id="q11">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">11</span>Can I return a product?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>All cannabis sales are final per NY OCM regulations. If your product is defective, damaged, or not as described, contact us within 24 hours — our team will do everything we can to make it right with an exchange or store credit.</p></div>
+            </div>
+
+            <div class="faq-item" id="q12">
+              <button class="faq-q" type="button">
+                <span class="q-txt"><span class="q-num">12</span>Is my information private?</span>
+                <span class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-a"><p>Yes. We protect your information consistent with the New York SHIELD Act and never sell your data. See our <a href="privacy-policy.html">Privacy Policy</a> for full details on what we collect, how we use it, and your rights under New York law.</p></div>
+            </div>
+
+          </div>
+
+          <!-- CTA -->
+          <div class="faq-cta">
+            <div>
+              <span class="cta-kicker">Still have a question?</span>
+              <h3>Call your nearest store — <em>a real person answers.</em></h3>
+              <p>Our team is on hand during store hours to help with orders, products, delivery, or anything else.</p>
+              <div class="cta-btns">
+                <a href="tel:+18435550100" class="btn-primary">
+                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Call Rockland
+                </a>
+                <a href="tel:+18435550200" class="btn-primary">
+                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Call White Plains
+                </a>
+              </div>
+            </div>
+            <div class="phone-stack">
+              <div class="phone-store">Rockland</div>
+              <div class="phone-num">(845) 555-0100</div>
+              <div class="phone-store">White Plains</div>
+              <div class="phone-num">(914) 555-0200</div>
+              <div class="phone-store">Queens</div>
+              <div class="phone-num">(718) 889-2013</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- More questions -->
+  <section class="faq-more">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>More questions, answered</h2>
+          <p>Quick answers to things we hear less often.</p>
+        </div>
+        <a href="#contact" style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dark);border-bottom:2px solid var(--dark);padding-bottom:2px">Contact us →</a>
+      </div>
+      <div class="more-grid">
+
+        <div class="more-item">
+          <button class="more-q" type="button">Do I need a medical card to shop? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>No. Cannabis Realm is an adult-use dispensary. Any adult 21+ with a valid photo ID can shop — no medical card required.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Is a licensed dispensary different from a smoke shop? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Yes. Licensed dispensaries like ours are regulated by the NY OCM — every product is lab-tested, dosed accurately, and age-gated. Unlicensed smoke shops are not subject to the same rules.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">How do I verify your licence? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Every Cannabis Realm location displays its NY OCM license in-store. You can also verify our license numbers (OCM-RETL-25-000382, OCM-CAURD-24-000046, OCM-RETL-24-000244) on the NY OCM website.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Where can I legally use cannabis in New York? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Adults 21+ may consume cannabis in private residences and in some public spaces where tobacco smoking is allowed — never in vehicles, schools, or workplaces. See our blog for the full guide.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Can I take cannabis across state lines? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>No. Cannabis may not legally cross state lines, and it remains illegal at the federal level. Keep all purchases in New York.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Do your stores have an ATM? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Yes — ATMs are available in every Cannabis Realm location. We recommend AeroPay or CanPay for contactless bank payments.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Is there parking at your dispensaries? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Each store has nearby street parking and dedicated spots where available. Rockland and White Plains both offer on-site parking; Queens has nearby garages.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Can I bring someone under 21 with me? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>No. Only adults 21+ with valid ID may enter the dispensary floor. Minors must remain outside the store at all times.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Do you ship cannabis? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>No. We do not ship cannabis — it's prohibited by federal law. We offer same-day local delivery across our New York service area instead.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">Do you take walk-ins? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Absolutely. Walk-ins are welcome during store hours. Order ahead online for pickup if you'd like to skip the wait.</p></div>
+        </div>
+
+        <div class="more-item">
+          <button class="more-q" type="button">How do Realm Rewards points work? <span class="more-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+          <div class="more-a"><p>Earn points on every dollar spent. Points can be redeemed for discounts, exclusive drops, and birthday bonuses. Sign up in any store or through your online account.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="faq-blog">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:24px">
+        <div>
+          <h2>From the Cannabis Realm of NY Blog</h2>
+          <p>News, rules, and strain stories from the team.</p>
+        </div>
+        <a href="#" style="font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dark);border-bottom:2px solid var(--dark);padding-bottom:2px">View all articles →</a>
+      </div>
+      <div class="blog-grid">
+
+        <article class="blog-card">
+          <div class="blog-photo"><img src="assest/blog1.jpg" alt="Holiday delivery" onerror="this.parentElement.style.background='#171b26'"></div>
+          <div class="blog-body">
+            <span class="cat">Delivery</span>
+            <h3>Are Dispensaries Open on Christmas in New York 2026?</h3>
+            <p>Holiday hours, delivery rules, and where to find open dispensaries on holidays — and all three Cannabis Realm of NY stores.</p>
+            <div class="meta"><span>Dec 2, 2025</span><span>7 min read</span></div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-photo"><img src="assest/blog2.jpg" alt="Where can you smoke" onerror="this.parentElement.style.background='#171b26'"></div>
+          <div class="blog-body">
+            <span class="cat">Education</span>
+            <h3>Where Can You Smoke Weed in New York? Sidewalks, Parks, Cars, and Apartments Explained</h3>
+            <p>Everything you need to know about where you can (and can't) consume cannabis in New York.</p>
+            <div class="meta"><span>Nov 25, 2025</span><span>5 min read</span></div>
+          </div>
+        </article>
+
+        <article class="blog-card">
+          <div class="blog-photo"><img src="assest/blog3.jpg" alt="Strain names" onerror="this.parentElement.style.background='#171b26'"></div>
+          <div class="blog-body">
+            <span class="cat">Education</span>
+            <h3>Why Do Weed Strains Have Such Ridiculous Names? How Runtz, Gorilla Glue, and Wet Wang Got Their Names</h3>
+            <p>Strain names are weird — but they usually mean something. Here's how some of the most famous ones came to be.</p>
+            <div class="meta"><span>Nov 25, 2025</span><span>5 min read</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="wyld-foot">
+  <div class="wyld-flower"></div>
+  <div class="wrap">
+    <div class="wyld-logo">
+      <img src="assest/logo.avif" alt="footer-logo">
+    </div>
+    <h2 class="wyld-title">Make your everyday unordinary.</h2>
+    <p class="wyld-sub">Cannabis-Infused Gummies</p>
+    <div class="wyld-cols">
+      <div class="wyld-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">All Products</a></li>
+          <li><a href="#">Uplifting</a></li>
+          <li><a href="#">Balanced</a></li>
+          <li><a href="#">Relaxing</a></li>
+        </ul>
+      </div>
+      <div class="wyld-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#">Wyld Works</a></li>
+          <li><a href="#">The Why in Wyld</a></li>
+          <li><a href="#">COA Lookup</a></li>
+          <li><a href="#">AETNA Transparency in Coverage</a></li>
+        </ul>
+      </div>
+      <div class="wyld-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Shop Merch</a></li>
+        </ul>
+      </div>
+      <div class="wyld-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Contact & FAQs</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="wyld-col wyld-newsletter">
+        <h4>Sign-Up</h4>
+        <p>Sign up to enter weekly contests & join our newsletter.</p>
+        <form class="wyld-input-group" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Email Address" aria-label="Email Address">
+          <button type="submit" aria-label="Submit">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="wyld-bottom">
+      <div style="display:flex;align-items:center;">
+        <div class="wyld-age">19+</div>
+        <div class="wyld-bottom-links">
+          <a href="#">Terms & Conditions</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+      <div class="wyld-friends">
+        Visit our friends at <svg viewBox="0 0 100 30" fill="white" style="height:20px;width:auto"><text x="0" y="24" font-family="cursive, sans-serif" font-size="24" font-style="italic" font-weight="bold">GoodTide</text></svg>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Announcement ticker
+  var msgs = ['Free Shipping on Orders $75+', 'Better products start in the lab: <a href="index.html#shop">every batch tested</a>', 'Not sure where to start? <a href="index.html#shop">Take our quiz</a>', 'Adults 19+ only'];
+  var one = msgs.map(function (t) { return "<span>" + t + "</span>"; }).join("");
+  document.querySelectorAll(".track").forEach(function (t) { t.innerHTML = one + one + one + one; });
+
+  // Header scroll
+  var site = $("site");
+  if (site) addEventListener("scroll", function () { site.classList.toggle("scrolled", scrollY > 40); }, { passive: true });
+
+  // Mobile nav
+  var nav = $("nav"), burger = $("burger");
+  if (burger) burger.onclick = function () {
+    burger.setAttribute("aria-expanded", nav.classList.toggle("open"));
+  };
+  if (nav) nav.onclick = function (e) { if (e.target.closest("a")) { nav.classList.remove("open"); if (burger) burger.setAttribute("aria-expanded", "false"); } };
+
+  // Primary FAQ accordion (only one open at a time)
+  document.querySelectorAll(".faq-q").forEach(function (btn) {
+    btn.onclick = function () {
+      var item = btn.parentElement;
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function (i) {
+        i.classList.remove("open");
+        i.querySelector(".faq-a").style.maxHeight = null;
+      });
+      if (!open) {
+        item.classList.add("open");
+        var ans = item.querySelector(".faq-a");
+        ans.style.maxHeight = ans.scrollHeight + "px";
+      }
+    };
+  });
+
+  // More questions accordion (independent)
+  document.querySelectorAll(".more-q").forEach(function (btn) {
+    btn.onclick = function () {
+      var item = btn.parentElement;
+      var open = item.classList.contains("open");
+      var ans = item.querySelector(".more-a");
+      if (open) {
+        item.classList.remove("open");
+        ans.style.maxHeight = null;
+      } else {
+        item.classList.add("open");
+        ans.style.maxHeight = ans.scrollHeight + "px";
+      }
+    };
+  });
+
+  // Active TOC link via IntersectionObserver
+  var sections = document.querySelectorAll(".faq-item");
+  var tocLinks = document.querySelectorAll(".toc-list a");
+  if ("IntersectionObserver" in window && sections.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          tocLinks.forEach(function (link) {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  // Location popup
+  var locBtn = $('locationBtn'), locPop = $('locationDropdown'), locVeil = $('locVeil');
+  var locFab = $('locFab'), locLabel = $('locLabel'), locClose = $('locationClose');
+  if (locBtn && locPop) {
+    function openLoc() {
+      locPop.classList.add('show'); locVeil.classList.add('show'); locFab.classList.add('hide');
+      locBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      setTimeout(function () { locClose.focus(); }, 60);
+    }
+    function closeLoc() {
+      locPop.classList.remove('show'); locVeil.classList.remove('show'); locFab.classList.remove('hide');
+      locBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    locBtn.addEventListener('click', openLoc);
+    locFab.addEventListener('click', openLoc);
+    locClose.addEventListener('click', closeLoc);
+    locVeil.addEventListener('click', closeLoc);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && locPop.classList.contains('show')) closeLoc(); });
+
+    document.querySelectorAll('.store-shop').forEach(function (button) {
+      button.addEventListener('click', function () {
+        locLabel.textContent = this.dataset.location;
+        document.querySelectorAll('.location-card').forEach(function (c) { c.classList.remove('active'); });
+        this.closest('.location-card').classList.add('active');
+        closeLoc();
+      });
+    });
+
+    $('locationZipForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var zip = $('locationZip').value.trim(), fb = $('locationFeedback');
+      if (!/^\d{5}$/.test(zip)) {
+        fb.style.color = '#d33';
+        fb.textContent = 'Please enter a valid 5-digit ZIP code.';
+        return;
+      }
+      fb.style.color = '#2d6a3e';
+      fb.textContent = 'ZIP entered: ' + zip + '. Connect your store ZIP lookup to find the matching location.';
+    });
+  }
+})();
+</script>
+<script src="aiq-api.js"></script>
+<script src="aiq-site.js"></script>
+</body>
+</html>

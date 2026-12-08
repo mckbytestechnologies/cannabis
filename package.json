@@ -1,0 +1,1 @@
+{ "name": "ga-site", "version": "1.0.0", "private": true, "scripts": { "start": "node aiq-proxy.js", "build-index": "node build-index.js" }, "engines": { "node": ">=18" } }

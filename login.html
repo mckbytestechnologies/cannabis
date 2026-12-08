@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in – General Admission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#171b26;--mint:#c6f2a8;--yellow:#f6e63a;--stucco:#ece9e1;--kraft:#c9a874;--tape:#2f8fc4;--muted:#5d6370;--line:#d8d4c8;--err:#c0392b;--ok:#2d6a3e;--hh:76px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--dark);background:#eeece6;line-height:1.5;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--tape);outline-offset:3px}
+.wrap{width:min(1400px,100% - 32px);margin-inline:auto}
+
+.marquee{background:var(--dark);color:var(--mint);height:40px;overflow:hidden;display:flex;align-items:center;font-size:13px;font-weight:700}
+.track-m{display:flex;white-space:nowrap;width:max-content;animation:scroll 38s linear infinite}
+.track-m span:after{content:"•";margin:0 38px;font-size:11px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+header.site{background:var(--dark);color:#fff;height:var(--hh)}
+.bar{height:100%;width:min(1500px,100%);margin-inline:auto;padding-inline:clamp(16px,4.2vw,64px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.logo{justify-self:start;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#fff}
+.logo img{height:58px;width:58px;object-fit:contain}
+nav.main{display:flex;gap:clamp(18px,2.6vw,38px)}
+nav.main a{font-weight:700;text-transform:uppercase;padding:6px 0;position:relative;font-size:.9rem}
+nav.main a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+nav.main a:hover:after,nav.main a.cur:after{transform:scaleX(1)}
+.acct{justify-self:end;background:var(--yellow);color:var(--dark);border-radius:99px;padding:10px 18px;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+
+main{flex:1;display:grid;place-items:center;padding:clamp(24px,5vw,64px) 0}
+.shell{width:min(1040px,100% - 32px);display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -30px rgba(23,27,38,.4)}
+.side{position:relative;background:var(--dark);color:#fff;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden;isolation:isolate}
+.side:before{content:"";position:absolute;inset:-20% -30% auto auto;width:80%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(198,242,168,.35),transparent);z-index:-1}
+.kicker{display:inline-block;background:var(--mint);color:var(--dark);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
+.side h1{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800;line-height:1;letter-spacing:-.03em;margin-top:18px}
+.side h1 em{font-style:normal;color:var(--mint)}
+.side p{color:#aab0bd;margin-top:14px;max-width:34ch}
+.perks{list-style:none;display:grid;gap:12px}
+.perks li{display:flex;gap:12px;align-items:center;font-size:.88rem;font-weight:600}
+.perks i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--dark);display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:800}
+
+.panel{padding:clamp(24px,4vw,52px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--stucco);border-radius:99px;padding:4px;margin-bottom:26px}
+.tab{padding:11px 10px;border-radius:99px;font-size:.8rem;font-weight:700;transition:background .2s,color .2s}
+.tab[aria-selected=true]{background:var(--dark);color:var(--mint)}
+.view[hidden]{display:none}
+.view h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.view .sub{color:var(--muted);font-size:.88rem;margin:4px 0 20px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.f input{width:100%;height:50px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:0 16px;font:inherit;font-size:1rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.f input:focus{border-color:var(--dark);box-shadow:0 0 0 3px rgba(198,242,168,.7)}
+.f input[aria-invalid=true]{border-color:var(--err)}
+.pw{position:relative}
+.pw input{padding-right:76px}
+.pw button{position:absolute;right:6px;top:6px;height:38px;padding:0 12px;border-radius:10px;font-size:.74rem;font-weight:700;color:var(--muted)}
+.pw button:hover{background:var(--stucco);color:var(--dark)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:.76rem;color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:2px 0 16px}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--dark);flex:none}
+.go{width:100%;height:52px;border-radius:99px;background:var(--yellow);color:var(--dark);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s}
+.go:hover{background:var(--mint);transform:translateY(-2px)}
+.go[disabled]{opacity:.6;cursor:progress;transform:none}
+.msg{min-height:1.4em;font-size:.84rem;font-weight:600;margin:12px 0 0}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.links{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-size:.82rem}
+.links button{color:var(--dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.in{text-align:center;padding:10px 0}
+.in .tick{width:64px;height:64px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin:0 auto 16px;font-size:1.8rem}
+.in .row{display:grid;gap:10px;margin-top:22px}
+.ghost{height:50px;border-radius:99px;border:1.5px solid var(--dark);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;display:grid;place-items:center}
+.ghost:hover{background:var(--dark);color:#fff}
+.note{font-size:.72rem;color:var(--muted);margin-top:18px;text-align:center}
+
+footer{background:var(--dark);color:#d9dde6;padding:28px 0;font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{padding-bottom:28px}.perks{display:none}nav.main{display:none}.bar{grid-template-columns:auto 1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.panel{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){.track-m{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="marquee"><div class="track-m" id="mq"></div></div>
+<header class="site">
+  <div class="bar">
+    <a href="index.html" class="logo" aria-label="General Admission home"><img alt="General Admission" src="assest/logo.avif"></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="delivery.html">Delivery</a><a href="pickup.html">Pickup</a><a href="location.html">Locations</a><a href="contact.html">Contact</a>
+    </nav>
+    <a class="acct" id="acct" href="login.html">Sign in</a>
+  </div>
+</header>
+
+<main>
+  <div class="shell">
+    <aside class="side">
+      <div>
+        <span class="kicker">Your account</span>
+        <h1>Welcome <em>back.</em></h1>
+        <p>Sign in to check out faster and keep your orders in one place.</p>
+      </div>
+      <ul class="perks">
+        <li><i>✓</i>Faster checkout at every store</li>
+        <li><i>✓</i>Same-day delivery, prepaid by bank</li>
+        <li><i>✓</i>21+ only, ID checked at the door</li>
+      </ul>
+    </aside>
+
+    <section class="panel" aria-live="polite">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" id="t-login" data-v="login" aria-selected="true" aria-controls="v-login">Sign in</button>
+        <button class="tab" role="tab" id="t-register" data-v="register" aria-selected="false" aria-controls="v-register">Create account</button>
+      </div>
+
+      <!-- SIGN IN -->
+      <form class="view" id="v-login" role="tabpanel" aria-labelledby="t-login" novalidate>
+        <h2>Sign in</h2><p class="sub">Use the email and password for your account.</p>
+        <div class="f"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="f"><label for="l-pass">Password</label><div class="pw"><input id="l-pass" name="password" type="password" autocomplete="current-password" required><button type="button" data-show="l-pass" aria-label="Show password">Show</button></div></div>
+        <button class="go" type="submit">Sign in</button>
+        <p class="msg" id="m-login" role="status"></p>
+        <div class="links"><button type="button" data-v="forgot">Forgot password?</button><button type="button" data-v="register">Create account</button></div>
+      </form>
+
+      <!-- CREATE ACCOUNT -->
+      <form class="view" id="v-register" role="tabpanel" aria-labelledby="t-register" hidden novalidate>
+        <h2>Create account</h2><p class="sub">It takes less than a minute.</p>
+        <div class="two">
+          <div class="f"><label for="r-first">First name</label><input id="r-first" name="firstName" autocomplete="given-name" required></div>
+          <div class="f"><label for="r-last">Last name</label><input id="r-last" name="lastName" autocomplete="family-name" required></div>
+        </div>
+        <div class="f"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="f"><label for="r-phone">Phone <span class="hint">(optional)</span></label><input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="f"><label for="r-pass">Password</label><div class="pw"><input id="r-pass" name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-show="r-pass" aria-label="Show password">Show</button></div><span class="hint">At least 8 characters.</span></div>
+        <label class="chk"><input type="checkbox" name="age" required><span>I am 21 or older and agree to the <a href="privacy-policy.html" style="text-decoration:underline">Privacy Policy</a>.</span></label>
+        <button class="go" type="submit">Create account</button>
+        <p class="msg" id="m-register" role="status"></p>
+        <div class="links"><span></span><button type="button" data-v="login">I already have an account</button></div>
+      </form>
+
+      <!-- FORGOT PASSWORD -->
+      <form class="view" id="v-forgot" role="tabpanel" hidden novalidate>
+        <h2>Reset password</h2><p class="sub">Enter your email and we'll send you a reset link.</p>
+        <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <button class="go" type="submit">Send reset link</button>
+        <p class="msg" id="m-forgot" role="status"></p>
+        <div class="links"><span></span><button type="button" data-v="login">Back to sign in</button></div>
+      </form>
+
+      <!-- SIGNED IN -->
+      <div class="view in" id="v-in" hidden>
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>You're signed in</h2>
+        <p class="sub" id="in-who"></p>
+        <div class="row"><a class="go" id="in-next" href="index.html" style="display:grid;place-items:center">Continue shopping</a><button class="ghost" id="signout" type="button">Sign out</button></div>
+      </div>
+      <p class="note">Prepaid by bank (AeroPay / CanPay) · ID checked at the door · 21+</p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Cannabis Realm of NY · 21+ only</span><span><a href="privacy-policy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></span></div></footer>
+
+<script src="js/auth-store.js"></script>
+<script src="js/aiq-api.js"></script>
+<script>
+(function () {
+  try { if (sessionStorage.getItem('ageVerified') !== 'true') location.replace('age-gate.html'); } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var one = ['Free delivery over $99', 'Same-day delivery · Sun–Wed 11–7 · Thu–Sat 11–9', 'Prepaid by bank · ID at the door · 21+'].map(function (t) { return '<span>' + t + '</span>'; }).join('');
+  $('mq').innerHTML = one + one + one + one; $('yr').textContent = new Date().getFullYear();
+
+  /* ---------- settings ----------
+     Per AIQ's docs, POST /auth/login takes  username + password  (the old "email" field is deprecated),
+     and POST /auth/register takes firstName, lastName, email, phone, password, ... (see their Register page).
+     If AIQ answers 400 on register, open the Network tab > Response and add the missing field in registerBody. */
+  var CFG = Object.assign({
+    base: '/aiq', after: 'index.html',
+    loginBody: function (f) { return { username: f.email, password: f.password }; },
+    registerBody: function (f) { var b = { firstName: f.firstName, lastName: f.lastName, email: f.email, password: f.password }; if (f.phone) b.phone = f.phone; return b; },
+    forgotBody: function (f) { return { email: f.email }; }
+  }, window.AIQ_AUTH || {});
+  AIQ.init({ base: CFG.base });
+
+  /* ---------- views ---------- */
+  var views = ['login', 'register', 'forgot', 'in'];
+  function show(v) {
+    views.forEach(function (n) { $('v-' + n).hidden = n !== v; });
+    $('tabs').hidden = v === 'in' || v === 'forgot';
+    ['login', 'register'].forEach(function (n) { $('t-' + n).setAttribute('aria-selected', String(n === v)); });
+    var first = $('v-' + v).querySelector('input'); if (first && v !== 'in') first.focus({ preventScroll: true });
+    try { history.replaceState(null, '', v === 'login' ? location.pathname + location.search : '#' + v); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-v]'); if (b) { e.preventDefault(); show(b.dataset.v); }
+    var s = e.target.closest('[data-show]');
+    if (s) { var i = $(s.dataset.show), on = i.type === 'password'; i.type = on ? 'text' : 'password'; s.textContent = on ? 'Hide' : 'Show'; s.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); }
+  });
+
+  /* ---------- helpers ---------- */
+  function fields(form) { var o = {}; new FormData(form).forEach(function (v, k) { o[k] = typeof v === 'string' ? v.trim() : v; }); return o; }
+  function say(id, text, kind) { var m = $(id); m.textContent = text || ''; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+  function bad(input, on) { input.setAttribute('aria-invalid', on ? 'true' : 'false'); }
+  function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
+  function findToken(d, depth) {
+    depth = depth || 0; if (!d || typeof d !== 'object' || depth > 3) return '';
+    var ks = Object.keys(d), i;
+    for (i = 0; i < ks.length; i++) if (/token|jwt/i.test(ks[i]) && typeof d[ks[i]] === 'string' && d[ks[i]].length > 10) return d[ks[i]];
+    for (i = 0; i < ks.length; i++) { var t = findToken(d[ks[i]], depth + 1); if (t) return t; }
+    return '';
+  }
+  function errText(e, fallback) {
+    var r = e && e.result, d = r && r.data, m = '';
+    if (d && typeof d === 'object') { m = d.message || d.error || (d.extras && d.extras.message) || ''; if (m && typeof m === 'object') m = ''; }
+    else if (typeof d === 'string' && d.length < 160) m = d;
+    if (m && !/^bad request$/i.test(m)) return String(m);
+    if (!r) return 'Could not reach the server. Please try again.';
+    return r.status === 400 || r.status === 401 || r.status === 403 ? fallback : 'Something went wrong (' + r.status + '). Please try again.';
+  }
+  function busy(form, on) { var b = form.querySelector('.go'); b.disabled = on; b.dataset.t = b.dataset.t || b.textContent; b.textContent = on ? 'Please wait…' : b.dataset.t; }
+  function safeNext() {
+    var n = new URLSearchParams(location.search).get('next') || '';
+    return /^[a-z0-9\-_.\/]+(\?[^\s]*)?$/i.test(n) && n.indexOf('//') < 0 ? n : CFG.after;
+  }
+  function signedIn(email, name, data) {
+    var token = findToken(data);
+    if (!token) { console.warn('[auth] Response had no token. Keys:', data && typeof data === 'object' ? Object.keys(data) : typeof data); return false; }
+    GAAuth.set({ token: token, email: email, name: name || '', at: Date.now() });
+    refresh(); return true;
+  }
+  function refresh() {
+    var a = GAAuth.get(), inn = !!(a && a.token);
+    $('acct').textContent = inn ? (a.name ? a.name.split(' ')[0] : 'Account') : 'Sign in';
+    if (inn) { $('in-who').textContent = a.email ? 'Signed in as ' + a.email : ''; $('in-next').href = safeNext(); show('in'); }
+  }
+
+  /* ---------- sign in ---------- */
+  $('v-login').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target, f = fields(form), em = $('l-email'), pw = $('l-pass');
+    bad(em, !validEmail(f.email)); bad(pw, !f.password);
+    if (!validEmail(f.email)) { say('m-login', 'Enter a valid email address.', 'err'); em.focus(); return; }
+    if (!f.password) { say('m-login', 'Enter your password.', 'err'); pw.focus(); return; }
+    say('m-login', ''); busy(form, true);
+    AIQ.request('POST', '/auth/login', null, CFG.loginBody(f)).then(function (r) {
+      var d = r.data, user = (d && (d.user || d.customer)) || d || {}, name = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.name || '';
+      if (signedIn(f.email, name, d)) { say('m-login', 'Signed in. Redirecting…', 'ok'); setTimeout(function () { try { location.href = safeNext(); } catch (x) {} }, 900); }
+      else say('m-login', 'Signed in, but no login token came back. Check the console.', 'err');
+    }).catch(function (err) { say('m-login', errText(err, 'Email or password is incorrect.'), 'err'); pw.value = ''; pw.focus(); })
+      .then(function () { busy(form, false); });
+  });
+
+  /* ---------- create account ---------- */
+  $('v-register').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target, f = fields(form), p = $('r-pass'), em = $('r-email');
+    if (!f.firstName || !f.lastName) { say('m-register', 'Enter your first and last name.', 'err'); return; }
+    if (!validEmail(f.email)) { bad(em, true); say('m-register', 'Enter a valid email address.', 'err'); em.focus(); return; }
+    if ((f.password || '').length < 8) { bad(p, true); say('m-register', 'Password must be at least 8 characters.', 'err'); p.focus(); return; }
+    if (!f.age) { say('m-register', 'You must confirm you are 21 or older.', 'err'); return; }
+    bad(em, false); bad(p, false); say('m-register', ''); busy(form, true);
+    AIQ.request('POST', '/auth/register', null, CFG.registerBody(f)).then(function (r) {
+      var name = f.firstName + ' ' + f.lastName;
+      if (signedIn(f.email, name, r.data)) { say('m-register', 'Account created. Redirecting…', 'ok'); setTimeout(function () { try { location.href = safeNext(); } catch (x) {} }, 900); }
+      else { show('login'); $('l-email').value = f.email; say('m-login', 'Account created. Please sign in.', 'ok'); }
+    }).catch(function (err) { say('m-register', errText(err, 'We could not create that account. It may already exist.'), 'err'); })
+      .then(function () { busy(form, false); });
+  });
+
+  /* ---------- forgot password ---------- */
+  $('v-forgot').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target, f = fields(form);
+    if (!validEmail(f.email)) { say('m-forgot', 'Enter a valid email address.', 'err'); $('f-email').focus(); return; }
+    say('m-forgot', ''); busy(form, true);
+    AIQ.request('POST', '/auth/forgot-password', null, CFG.forgotBody(f)).then(function () {
+      say('m-forgot', 'If that email has an account, a reset link is on its way.', 'ok');
+    }).catch(function (err) {
+      // never reveal whether an email exists
+      if (err && err.result && err.result.status < 500) say('m-forgot', 'If that email has an account, a reset link is on its way.', 'ok');
+      else say('m-forgot', errText(err, 'Please try again.'), 'err');
+    }).then(function () { busy(form, false); });
+  });
+
+  $('signout').onclick = function () { GAAuth.clear(); $('acct').textContent = 'Sign in'; $('l-pass').value = ''; show('login'); say('m-login', 'You have been signed out.', 'ok'); };
+  window.addEventListener('storage', function (e) { if (e.key === 'ga-auth-v1') { if (GAAuth.isIn()) refresh(); else { $('acct').textContent = 'Sign in'; show('login'); } } });
+
+  /* start: #register / #forgot deep links, or already signed in */
+  var h = (location.hash || '').slice(1);
+  if (GAAuth.isIn()) refresh(); else show(h === 'register' || h === 'forgot' ? h : 'login');
+})();
+</script>
+</body>
+</html>
